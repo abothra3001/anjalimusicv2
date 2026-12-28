@@ -985,7 +985,7 @@ async function submitMerchIdea(e) {
     const res = await fetch('https://formspree.io/f/mbdppdpy', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ formType: 'merch message', idea, email: email || '(not given)', ...(email ? { _replyto: email } : {}), _subject: 'new merch message from the website' })
+      body: JSON.stringify({ formType: 'merch message', idea, ...(email ? { email, _replyto: email } : {}), _subject: 'new merch message from the website' })
     });
     if (!res.ok) throw new Error(res.status);
     e.target.reset();
